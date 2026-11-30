@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ragul Gandhi | DevOps Engineer</title>
+<meta name="description" content="Portfolio of Ragul Gandhi: DevOps projects with Docker, Jenkins, Terraform, Kubernetes and AWS, plus 8 years of IT experience.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F2F6F8; --surface:#FFFFFF; --ink:#13232E; --muted:#4C6270; --line:#CAD7DE;
+  --accent:#0B6E8E; --accent-ink:#FFFFFF; --signal:#B7791F;
+  --head:"Bricolage Grotesque","Trebuchet MS","Segoe UI",system-ui,sans-serif;
+  --body:"Public Sans","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  color-scheme:light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0D1A22; --surface:#13242E; --ink:#E5EEF2; --muted:#9DB3C0; --line:#2A404D;
+    --accent:#5CC3E3; --accent-ink:#06222D; --signal:#E3B258; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0D1A22; --surface:#13242E; --ink:#E5EEF2; --muted:#9DB3C0; --line:#2A404D;
+  --accent:#5CC3E3; --accent-ink:#06222D; --signal:#E3B258; color-scheme:dark;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.65 var(--body);-webkit-text-size-adjust:100%}
+a{color:var(--accent)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--signal);outline-offset:3px;border-radius:4px}
+.wrap{max-width:60rem;margin:0 auto;padding:0 1.25rem}
+h1,h2,h3{font-family:var(--head);line-height:1.15;margin:0}
+h1{font-size:clamp(2.6rem,8vw,4.75rem);font-weight:700;letter-spacing:-.02em}
+h2{font-size:clamp(1.6rem,4vw,2.1rem);font-weight:700;letter-spacing:-.01em;margin-bottom:1.25rem}
+h3{font-size:1.2rem;font-weight:600}
+section{padding:3.5rem 0;border-top:1px solid var(--line)}
+p{margin:0 0 1rem;max-width:42rem}
+
+/* hero */
+.hero{padding:4rem 0 3rem;border-top:0}
+.role{font:500 clamp(1.15rem,3vw,1.5rem)/1.4 var(--head);color:var(--accent);margin:.75rem 0 1rem}
+.lede{font-size:1.15rem;color:var(--muted);max-width:38rem}
+.actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.5rem}
+.btn{display:inline-block;padding:.7rem 1.2rem;border-radius:6px;font-weight:600;text-decoration:none;border:2px solid var(--accent)}
+.btn.primary{background:var(--accent);color:var(--accent-ink)}
+.btn.ghost{color:var(--accent)}
+
+/* pipeline: the one memorable element */
+.path{list-style:none;margin:3rem 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+.path li{position:relative;padding:1.6rem .75rem 0 0}
+.path li::before{content:"";position:absolute;top:.45rem;left:0;right:0;height:3px;background:var(--line)}
+.path li::after{content:"";position:absolute;top:0;left:0;width:1rem;height:1rem;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--bg)}
+.path li.next::after{background:var(--bg);border:3px solid var(--signal)}
+.path li.next::before{background:repeating-linear-gradient(90deg,var(--signal) 0 8px,transparent 8px 14px)}
+.path .when{display:block;font-size:.85rem;color:var(--muted)}
+.path .where{display:block;font:600 1.05rem/1.3 var(--head);margin:.1rem 0 .15rem}
+.path .what{display:block;font-size:.9rem;color:var(--muted);line-height:1.45}
+@media (prefers-reduced-motion:no-preference){
+  .path li::after{animation:lit .5s ease-out both}
+  .path li:nth-child(2)::after{animation-delay:.35s}
+  .path li:nth-child(3)::after{animation-delay:.7s}
+  .path li:nth-child(4)::after{animation-delay:1.05s}
+  @keyframes lit{from{transform:scale(0);opacity:0}to{transform:scale(1);opacity:1}}
+}
+@media (max-width:640px){
+  .path{grid-template-columns:1fr;gap:1.25rem}
+  .path li{padding:0 0 0 1.75rem}
+  .path li::before{top:.4rem;bottom:-1.5rem;left:.45rem;right:auto;width:3px;height:auto}
+  .path li:last-child::before{display:none}
+}
+
+/* skills */
+dl.skills{margin:0}
+.skills div{display:grid;grid-template-columns:13rem 1fr;gap:.5rem 1.5rem;padding:.85rem 0;border-bottom:1px solid var(--line)}
+.skills dt{font-weight:600}
+.skills dd{margin:0;color:var(--muted)}
+@media (max-width:640px){.skills div{grid-template-columns:1fr}}
+
+/* experience */
+.job{display:grid;grid-template-columns:13rem 1fr;gap:.25rem 1.5rem;padding:1.5rem 0;border-bottom:1px solid var(--line)}
+.job:first-of-type{padding-top:0}
+.job .meta{color:var(--muted);font-size:.95rem}
+.job ul{margin:.5rem 0 0;padding-left:1.1rem}
+.job li{margin-bottom:.4rem}
+.job li::marker{color:var(--accent)}
+@media (max-width:640px){.job{grid-template-columns:1fr}}
+
+/* projects */
+.feature{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;margin-bottom:2rem}
+.feature article{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:4px;padding:1.25rem 1.4rem}
+.feature p{margin:.5rem 0 0;color:var(--muted);font-size:1rem}
+.tag{display:inline-block;font-size:.85rem;color:var(--signal);font-weight:600;margin-bottom:.25rem}
+.labs{display:grid;grid-template-columns:repeat(2,1fr);gap:1.75rem 1.5rem}
+.labs p{color:var(--muted);font-size:1rem;margin:0}
+.labs h3{margin-bottom:.5rem}
+.labs ul{margin:0;padding-left:1.1rem;color:var(--muted)}
+.labs li{margin-bottom:.35rem}
+.note{color:var(--muted);font-size:.95rem;margin-top:1.5rem}
+@media (max-width:760px){.feature,.labs{grid-template-columns:1fr}}
+
+/* contact */
+.contact a.big{font:600 clamp(1.3rem,4.5vw,2rem)/1.3 var(--head);word-break:break-word}
+.links{display:flex;flex-wrap:wrap;gap:1.25rem;margin-top:1rem}
+footer{padding:2rem 0 3rem;color:var(--muted);font-size:.9rem;border-top:1px solid var(--line)}
+</style>
+</head>
+<body>
+<main class="wrap">
+
+<header class="hero">
+  <h1>Ragul Gandhi</h1>
+  <p class="role">DevOps Engineer · Chennai, India</p>
+  <p class="lede">Eight years in IT, from SQL and systems support to deploying and securing enterprise applications. Now building CI/CD pipelines, containers and cloud infrastructure on Docker, Jenkins, Terraform, Kubernetes and AWS.</p>
+  <div class="actions">
+    <a class="btn primary" href="https://github.com/Ragul-Gandhi/Devops">See my DevOps projects</a>
+    <a class="btn ghost" href="mailto:ragulgandhi71@gmail.com">Email me</a>
+  </div>
+
+  <ol class="path" aria-label="Career path">
+    <li><span class="when">Aug 2018</span><span class="where">Equitas Bank</span><span class="what">Analyst: SQL, systems and user support</span></li>
+    <li><span class="when">Nov 2019</span><span class="where">Exela Technologies</span><span class="what">Software Engineer: deployment, releases, security</span></li>
+    <li><span class="when">Jul 2025</span><span class="where">XBPAsia</span><span class="what">Software Engineer: building DevOps skills</span></li>
+    <li class="next"><span class="when">Next</span><span class="where">DevOps Engineer</span><span class="what">CI/CD, cloud and automation</span></li>
+  </ol>
+</header>
+
+<section id="skills">
+  <h2>Skills</h2>
+  <dl class="skills">
+    <div><dt>Cloud (AWS)</dt><dd>EC2, S3, VPC, EBS, IAM, CloudWatch, SNS</dd></div>
+    <div><dt>Containers and orchestration</dt><dd>Docker, Docker Hub, Kubernetes, Amazon EKS</dd></div>
+    <div><dt>CI/CD and version control</dt><dd>Jenkins, Git, GitHub, Tortoise SVN</dd></div>
+    <div><dt>Infrastructure as code</dt><dd>Terraform</dd></div>
+    <div><dt>Linux and scripting</dt><dd>Linux administration, Bash and shell scripting, networking commands, file permissions, Python</dd></div>
+    <div><dt>Monitoring</dt><dd>AWS CloudWatch, SNS alerting</dd></div>
+    <div><dt>Web servers and security</dt><dd>IIS, TLS 1.2, Keycloak</dd></div>
+    <div><dt>Languages</dt><dd>Python, SQL, YAML, XML</dd></div>
+  </dl>
+</section>
+
+<section id="experience">
+  <h2>Experience</h2>
+  <div class="job">
+    <div class="meta">July 2025 to present</div>
+    <div><h3>Software Engineer, XBPAsia IT Solutions</h3>
+      <ul><li>Building hands-on DevOps skills in Docker, Jenkins, Terraform and AWS (EKS) through the projects below.</li></ul></div>
+  </div>
+  <div class="job">
+    <div class="meta">Nov 2019 to Jul 2025</div>
+    <div><h3>Software Engineer, Exela Technologies</h3>
+      <ul>
+        <li>Installed, configured and tested a three-tier, web-based data-capture product, hosting it on IIS.</li>
+        <li>Delivered change requests and ICR trackers for 11+ customers across the DOR, Healthcare and FTS programs, on schedule and with no customer escalations.</li>
+        <li>Delivered annual cycle changes for 4 state and city agencies: Alabama, New York, Kentucky and South Carolina.</li>
+        <li>Moved platform authentication from ADS to Keycloak and secured applications on TLS 1.2.</li>
+        <li>Coordinated releases with the Git, DBA and Ops teams to meet delivery dates.</li>
+        <li>Received the Extra Mile Award in December 2023.</li>
+      </ul></div>
+  </div>
+  <div class="job">
+    <div class="meta">Aug 2018 to Nov 2019</div>
+    <div><h3>Analyst, Equitas Bank</h3>
+      <ul>
+        <li>Trained end users on new and updated systems and software.</li>
+        <li>Wrote SQL scripts to extract, merge and transform data for the Vehicle Finance Receivables team.</li>
+        <li>Maintained vehicle inventory using sales analysis.</li>
+      </ul></div>
+  </div>
+</section>
+
+<section id="projects">
+  <h2>DevOps projects</h2>
+  <p>Hands-on work from the GUVI DevOps program. Every project and lab has its scripts and write-ups on GitHub.</p>
+  <div class="feature">
+    <article><span class="tag">GUVI Project 1</span><h3>Brain App deployment</h3><p>End-to-end application deployment, documented step by step.</p></article>
+    <article><span class="tag">GUVI Project 2</span><h3>Trendstore</h3><p>A second end-to-end deployment project, with full documentation.</p></article>
+  </div>
+  <div class="labs">
+    <div><h3>Automated Docker build and EC2 deployment</h3><p>A Bash workflow that builds Docker images, applies version tags, signs in to Docker Hub, pushes images and deploys containers on Ubuntu EC2. Covers container replacement, port mapping, runtime checks and rollback-oriented recovery.</p></div>
+    <div><h3>Jenkins CI/CD pipeline</h3><p>GitHub-integrated Jenkins pipelines with automated build stages, Docker image creation, registry publishing and branch-based workflows, plus webhook-triggered runs and credential-based registry access.</p></div>
+    <div><h3>AWS infrastructure and Terraform labs</h3><p>Provisioned EC2, VPC, EBS, S3 and IAM resources with Terraform, building repeatable infrastructure defined as code.</p></div>
+    <div><h3>Kubernetes and monitoring labs</h3><p>Deployed containerized workloads on Kubernetes and Amazon EKS, covering workload management, service exposure, kubectl operations, monitoring and health checks.</p></div>
+  </div>
+  <p class="note"><a href="https://github.com/Ragul-Gandhi/Devops">Browse all repositories on GitHub</a></p>
+</section>
+
+<section id="background">
+  <h2>Education and certifications</h2>
+  <p><strong>Bachelor’s in Information Technology</strong>, Jeppiaar Engineering College, 2017</p>
+  <p>Python Complete Bootcamp (Udemy) and the GUVI DevOps Program.</p>
+</section>
+
+<section id="contact" class="contact">
+  <h2>Contact</h2>
+  <p>Open to DevOps and cloud engineering roles.</p>
+  <a class="big" href="mailto:ragulgandhi71@gmail.com">ragulgandhi71@gmail.com</a>
+  <div class="links">
+    <a href="https://github.com/Ragul-Gandhi">GitHub</a>
+    <a href="https://www.linkedin.com/in/ragul-g-53511b18b">LinkedIn</a>
+  </div>
+</section>
+
+</main>
+<footer><div class="wrap">© 2026 Ragul Gandhi</div></footer>
+</body>
+</html>
